@@ -31,3 +31,34 @@ Simple introduction screen with navigation.
 -> Coroutines
 -> Retrofit (Weather API integration coming soon)
   Project Structure
+  
+app/
+└── src/
+└── main/
+└── java/com.example.weatherapp
+├── ui
+│ ├── splash
+│ ├── auth
+│ └── weather
+├── navigation
+└── MainActivity.kt
+
+ Upcoming Features
+
+-> Real Weather API integration (OpenWeatherMap)
+-> Dynamic backgrounds based on weather condition
+-> Auto->location weather via GPS
+-> Weather icons based on condition (sun, clouds, rain)
+-> Improved animations and gradient UI
+
+
+ Author
+
+Nagasharif Shaik  
+Android Developer | Kotlin | Jetpack Compose
+
+
+  Support
+
+If you like this project, feel free to * star the repo!  
+Pull requests and suggestions are welcome.
