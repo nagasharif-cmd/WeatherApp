@@ -1,0 +1,33 @@
+ WeatherApp (Android + Jetpack Compose) *development in process( splash, phone ui is done ... )
+
+WeatherApp is a modern Android application built using Kotlin, Jetpack Compose, and MVVM Architecture.  
+It allows users to:
+-> Enter a city name
+-> Fetch real
+->time weather details (temperature, humidity, conditions, wind)
+-> View clean UI components inspired by modern weather apps
+ Features
+ Splash Screen  
+Simple introduction screen with navigation.
+ Phone Authentication UI  
+-> Phone Number input  
+-> Request OTP button  
+-> 6->digit code input  
+-> Submit button  
+-> Fully implemented using Jetpack Compose
+
+ Weather Screen  
+-> Search city  
+-> Display weather details  
+-> Weather card UI  
+-> Clean rounded->card design  
+-> Ready for API integration  
+  Tech Stack
+-> Kotlin
+-> Jetpack Compose
+-> MVVM Architecture
+-> Navigation Compose
+-> Material 3 Components
+-> Coroutines
+-> Retrofit (Weather API integration coming soon)
+  Project Structure
