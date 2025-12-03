@@ -1,4 +1,4 @@
- WeatherApp (Android + Jetpack Compose) *development in process( splash, phone ui is done ... )
+ WeatherApp (Android + Jetpack Compose) *development in process( splash, phonescreen,weatherscreen ui done  . openweather apicalls and data hold through data classes done , viewmodel done ..navigations to splasha nd pfscreen done  )
 
 WeatherApp is a modern Android application built using Kotlin, Jetpack Compose, and MVVM Architecture.  
 It allows users to:
