@@ -44,6 +44,7 @@ fun AppNavGraph(
 
         composable ("weather"){
 
+
         }
     }
 }

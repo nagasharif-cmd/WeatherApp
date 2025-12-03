@@ -101,7 +101,7 @@ fun PhoneScreen(onSubmit: () -> Unit ) {
                 OutlinedTextField(
                     value = phone,
                     onValueChange = { phone = it },
-                    label = { Text("phone number") },
+                    label = { Text("phone number", color = Black) },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -122,9 +122,10 @@ fun PhoneScreen(onSubmit: () -> Unit ) {
 
 
                 OutlinedTextField(
+
                     value = code,
                     onValueChange = { code = it },
-                    label = { Text("Enter 6 digit code") },
+                    label = { Text("Enter 6 digit code", color = Black) },
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(16.dp))
