@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.example.weatherapp.ui.auth.PhoneScreen
+import com.example.weatherapp.ui.Weatherfun.WeatherScreen
 import com.example.weatherapp.ui.splash.SplashScreen
 
 @Composable
@@ -20,7 +20,7 @@ fun AppNavGraph(
         composable("splash") {
             SplashScreen (
                 onTimeout = {
-                    navController.navigate("phone"){
+                    navController.navigate("weather"){
                         popUpTo("splash"){
                             inclusive = true
                         }
@@ -31,18 +31,10 @@ fun AppNavGraph(
 
 
         }
-        composable("phone") {
-            PhoneScreen(
-                onSubmit = {
-                    navController.navigate("Weather"){
-                        popUpTo("phone") { inclusive =true }
-                    }
-                }
-            )
 
-        }
 
         composable ("weather"){
+            WeatherScreen()
 
 
         }

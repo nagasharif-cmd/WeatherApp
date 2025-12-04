@@ -1,8 +1,9 @@
 package com.example.weatherapp.ui.Weatherfun
 
 
-import android.icu.text.StringSearch
+import android.R
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -43,6 +45,7 @@ import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.weatherapp.BuildConfig
 import com.example.weatherapp.data.model.WeatherResponse
 import com.example.weatherapp.data.viewmodel.WeatherViewModel
 import com.example.weatherapp.ui.theme.AppMainColor
@@ -51,7 +54,11 @@ import com.example.weatherapp.ui.theme.AppMainColor
 @Composable
 fun WeatherScreen(viewModel: WeatherViewModel = viewModel()) {
     var city by remember { mutableStateOf("") }
+
+
+
     val state = viewModel.state.value
+
     Box(
         modifier = Modifier.fillMaxSize()
             .background(Color.White)
@@ -96,27 +103,40 @@ fun WeatherScreen(viewModel: WeatherViewModel = viewModel()) {
                 .padding(top = 150.dp, bottom = 150.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            SearchBarUI(value = city,
-                onValueChange = {city =it},
+            SearchBarUI(
+                value = city,
+                onValueChange = { city = it },
                 onSearch = {
-                    if (city.isNotBlank()){
+                    println("search triggered .Inptcity= $city")
+                    if (city.isNotBlank()) {
+                        println("👉 Calling ViewModel.getWeather")
                         viewModel.getWeather(city)
+
+                    } else {
+                        println("⚠ City is empty!")
                     }
                 })
             Spacer(modifier = Modifier.height(30.dp))
             //LoadingState
-            if(state.isLoading){Text("Loading",color= Color.Gray)}
-            //sucessstate
-            state.weather?.let {weatherResponse -> WeatherCard(weatherResponse)  }
-/*Error state*/
-            state.error?.let { errorMsg ->Text(text = errorMsg) }
+          when{
+              state.isLoading-> {
+                  Text("Loading..." , color = Color.Green, fontSize = 20.sp)
+              }
+              state.error!=null -> {
+                  Text(
+                      text = state.error ?: "unKnown error",
+                      color=Color.Red, fontSize = 20.sp
+                  )
+              }
+              state.weather != null ->{
+                  WeatherCard(state.weather!!)
+              }
+          }
+
 
         }
-
-
     }
 }
-
 @Composable
 fun SearchBarUI(
     value: String,
@@ -138,18 +158,25 @@ fun SearchBarUI(
                 contentDescription = "Search",
                 tint = Color.Blue,
                 modifier = Modifier.size(30.dp)
+                    .clickable{
+                        println("search icon clicked")
+                        onSearch()
+                    }
             )
             Spacer(modifier = Modifier.width(20.dp))
             TextField(
                 value = value,
                 onValueChange = onValueChange,
-                placeholder = { Text("Enter city name") },
+                placeholder = { Text("Enter city name", color = Color.DarkGray )},
                 singleLine = true,
+                textStyle = LocalTextStyle.current.copy(color = Color.Black),
                 keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Search
                 ),
                 keyboardActions = KeyboardActions(
-                    onSearch = { onSearch() }
+                    onSearch = {
+                        println("INE search pressed")
+                        onSearch() }
                 ),
                 colors = TextFieldDefaults.colors(
                     focusedIndicatorColor = Color.Transparent,
@@ -169,7 +196,7 @@ fun WeatherCard(weather1: WeatherResponse) {
    Card(modifier = Modifier.fillMaxWidth()
        .padding(10.dp)
    , shape = RoundedCornerShape(20.dp),
-       colors = CardDefaults.cardColors(containerColor = Color.White),
+       colors = CardDefaults.cardColors(containerColor = Color.Black),
        elevation = CardDefaults.cardElevation(8.dp)
    )
    {
@@ -179,7 +206,7 @@ fun WeatherCard(weather1: WeatherResponse) {
                      Text(weather1.name, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                      Spacer(modifier = Modifier.height(12.dp))
                      Text(weather1.weather[0].main, fontSize = 32.sp)
-                     
+
                      Text("Temperature: ${weather1.main.temp}°C", fontSize = 18.sp)
                      Text("Humidity: ${weather1.main.humidity}%", fontSize = 18.sp)
                      Text("Pressure: ${weather1.main.pressure} hPa", fontSize = 18.sp)
