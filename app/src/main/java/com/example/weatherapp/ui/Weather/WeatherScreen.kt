@@ -179,8 +179,7 @@ fun WeatherCard(weather1: WeatherResponse) {
                      Text(weather1.name, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                      Spacer(modifier = Modifier.height(12.dp))
                      Text(weather1.weather[0].main, fontSize = 32.sp)
-
-
+                     
                      Text("Temperature: ${weather1.main.temp}°C", fontSize = 18.sp)
                      Text("Humidity: ${weather1.main.humidity}%", fontSize = 18.sp)
                      Text("Pressure: ${weather1.main.pressure} hPa", fontSize = 18.sp)
